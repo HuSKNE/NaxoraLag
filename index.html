@@ -2157,7 +2157,7 @@ async function checkSecurity() {
 ================================= */
 
 /* KEY PREFIX: app ke MainActivity.smali KEY_PREFIX se EXACT same hona chahiye */
-const KEY_PREFIX = "NAXORA-";
+const KEY_PREFIX = "NAXORA~";
 
 async function generateLockedKey() {
 
@@ -2226,17 +2226,15 @@ async function generateLockedKey() {
     const all = timePart + mac;
 
     const segments = [
-        all.substring(0, 4),
-        all.substring(4, 8),
-        all.substring(8, 12),
-        all.substring(12, 16)
+        all.substring(0, 8),
+        all.substring(8, 16)
     ];
 
 
     document.getElementById(
         'finalKey'
     ).innerText =
-        KEY_PREFIX + segments.join("-");
+        KEY_PREFIX + segments.join("~");
 
 
     // expiry: user ke apne local timezone me dikhao
